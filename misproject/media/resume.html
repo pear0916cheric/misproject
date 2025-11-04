@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eric Pearson - Resume</title>
+    <link rel="stylesheet" href="CSS/styles.css">
+    <style>
+        /* Resume-specific styles */
+        .resume-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .header h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info span {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--gray);
+            padding-bottom: 0.5rem;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-tag {
+            background-color: var(--gray);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+        
+        .experience-item, .education-item {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .job-title, .degree-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .company, .school {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .description {
+            margin-top: 0.5rem;
+            line-height: 1.5;
+        }
+        
+        .description ul {
+            margin-left: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .description li {
+            margin-bottom: 0.3rem;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .resume-container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="hobbies.html">Hobbies</a></li>
+            <li><a href="discover.html">Discover</a></li>
+            <li><a href="game.html">Game</a></li>
+            <li><a href="resume.html">Resume</a></li>
+        </ul>
+    </nav>
+
+    <div class="resume-container">
+        <div class="header">
+            <h1>Eric Pearson</h1>
+            <div class="contact-info">
+                <span>1925 Norton Road, Duluth, MN 55803</span>
+                <span>218-428-6838</span>
+                <span>eric.pearson485@gmail.com</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Skills</h2>
+            <div class="skills-list">
+                <span class="skill-tag">Inventory Management</span>
+                <span class="skill-tag">Stocking and Merchandising</span>
+                <span class="skill-tag">Team Collaboration</span>
+                <span class="skill-tag">Time Management</span>
+                <span class="skill-tag">Equipment Operation</span>
+                <span class="skill-tag">Point of Sale Systems</span>
+                <span class="skill-tag">Attention to Detail</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Experience</h2>
+            <div class="experience-item">
+                <div class="date">March 2022 - Present</div>
+                <div class="job-title">Stocking Associate</div>
+                <div class="company">Super One Foods (Kenwood), Duluth, MN</div>
+                <div class="description">
+                    <ul>
+                        <li>Assist customers in finding products in a friendly manner</li>
+                        <li>Restock shelves and maintain inventory across multiple departments</li>
+                        <li>Operate equipment while following proper safety protocols</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Education</h2>
+            <div class="education-item">
+                <div class="date">August 2024 - Present</div>
+                <div class="degree-title">Business Analytics</div>
+                <div class="school">University of Minnesota Duluth, Duluth, Minnesota</div>
+                <div class="description">Expected graduation date: May 2028</div>
+            </div>
+            
+            <div class="education-item">
+                <div class="date">September 2020 - June 2024</div>
+                <div class="degree-title">High School Diploma</div>
+                <div class="school">Duluth East High School, Duluth, Minnesota</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Eric Pearson. All rights reserved.</p>
+    </footer>
+</body>
+</html>

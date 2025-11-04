@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slot Machine Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .slot-machine {
+            background: linear-gradient(145deg, #2c3e50, #34495e);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .title {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            color: #f39c12;
+        }
+
+        .display {
+            background: #000;
+            border: 3px solid #f39c12;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 200px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .reel {
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(145deg, #1a1a1a, #333);
+            border: 2px solid #f39c12;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 3em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reel.spinning {
+            animation: spin 0.1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-120px); }
+        }
+
+        .symbol {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+        }
+
+        .controls {
+            margin: 20px 0;
+        }
+
+        .balance {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #2ecc71;
+        }
+
+        .bet-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .bet-btn {
+            background: #e74c3c;
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .bet-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .bet-amount {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #f39c12;
+            min-width: 60px;
+        }
+
+        .spin-btn {
+            background: linear-gradient(145deg, #27ae60, #2ecc71);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.5em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .spin-btn:hover {
+            background: linear-gradient(145deg, #229954, #27ae60);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .spin-btn:disabled {
+            background: #7f8c8d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .win-message {
+            font-size: 1.5em;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .win {
+            background: linear-gradient(145deg, #27ae60, #2ecc71);
+            color: white;
+        }
+
+        .lose {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .jackpot {
+            background: linear-gradient(145deg, #f39c12, #e67e22);
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .symbols {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .symbol {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="slot-machine">
+        <h1 class="title">🎰 SLOT MACHINE 🎰</h1>
+        
+        <div class="balance">
+            Balance: $<span id="balance">100</span>
+        </div>
+        
+        <div class="display">
+            <div class="reel" id="reel1">
+                <div class="symbols">
+                    <div class="symbol">🍒</div>
+                    <div class="symbol">🍋</div>
+                    <div class="symbol">🍊</div>
+                </div>
+            </div>
+            <div class="reel" id="reel2">
+                <div class="symbols">
+                    <div class="symbol">🍒</div>
+                    <div class="symbol">🍋</div>
+                    <div class="symbol">🍊</div>
+                </div>
+            </div>
+            <div class="reel" id="reel3">
+                <div class="symbols">
+                    <div class="symbol">🍒</div>
+                    <div class="symbol">🍋</div>
+                    <div class="symbol">🍊</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="bet-controls">
+                <button class="bet-btn" onclick="changeBet(-1)">-</button>
+                <div class="bet-amount">$<span id="betAmount">5</span></div>
+                <button class="bet-btn" onclick="changeBet(1)">+</button>
+            </div>
+            
+            <button class="spin-btn" id="spinBtn" onclick="spin()">SPIN</button>
+            <div style="margin-top: 12px;">
+                <button class="bet-btn" id="musicBtn" onclick="toggleMusic()">🎵 Music: On</button>
+            </div>
+        </div>
+        
+        <div class="win-message" id="winMessage"></div>
+    </div>
+
+    <audio id="bgm" loop preload="auto"></audio>
+
+    <script>
+        // Game state
+        let balance = 1000;
+        let betAmount = 5;
+        let isSpinning = false;
+        let musicEnabled = true;
+        let hasStartedMusic = false;
+        
+        // Symbols for the slot machine
+        const symbols = ['🍒', '🍋', '🍊', '🍇', '⭐', '💎', '🔔', '7️⃣'];
+        
+        // Initialize the game
+        function init() {
+            updateDisplay();
+            generateRandomSymbols();
+            const bgm = document.getElementById('bgm');
+            bgm.volume = 0.3;
+            // Use a reliable casino background music source
+            bgm.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+            
+            // Try multiple fallback sources if the first one fails
+            bgm.addEventListener('error', () => {
+                if (!bgm._fallback1) {
+                    bgm._fallback1 = true;
+                    bgm.src = 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_ae0a5a2a8a.mp3?filename=casino-ambience-19102.mp3';
+                } else if (!bgm._fallback2) {
+                    bgm._fallback2 = true;
+                    bgm.src = 'https://www.zapsplat.com/wp-content/uploads/2015/sound-effects-one/casino_ambience_loop.mp3';
+                }
+            });
+            
+            // Load the audio
+            bgm.load();
+        }
+        
+        // Generate random symbols for all reels
+        function generateRandomSymbols() {
+            for (let i = 1; i <= 3; i++) {
+                const reel = document.getElementById(`reel${i}`);
+                const symbolsContainer = reel.querySelector('.symbols');
+                symbolsContainer.innerHTML = '';
+                
+                // Generate 3 random symbols for each reel
+                for (let j = 0; j < 3; j++) {
+                    const symbol = document.createElement('div');
+                    symbol.className = 'symbol';
+                    symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    symbolsContainer.appendChild(symbol);
+                }
+            }
+        }
+        
+        // Change bet amount
+        function changeBet(direction) {
+            if (isSpinning) return;
+            
+            const newBet = betAmount + (direction * 5);
+            if (newBet >= 1 && newBet <= balance) {
+                betAmount = newBet;
+                updateDisplay();
+            }
+        }
+        
+        // Update display
+        function updateDisplay() {
+            document.getElementById('balance').textContent = balance;
+            document.getElementById('betAmount').textContent = betAmount;
+            
+            const spinBtn = document.getElementById('spinBtn');
+            if (balance < betAmount || isSpinning) {
+                spinBtn.disabled = true;
+            } else {
+                spinBtn.disabled = false;
+            }
+        }
+        
+        // Spin the reels
+        function spin() {
+            if (isSpinning || balance < betAmount) return;
+            
+            isSpinning = true;
+            balance -= betAmount;
+            updateDisplay();
+
+            // Start background music on first user interaction
+            if (musicEnabled && !hasStartedMusic) {
+                const bgm = document.getElementById('bgm');
+                bgm.play().then(() => {
+                    hasStartedMusic = true;
+                }).catch(() => {
+                    // Ignore autoplay errors; user can toggle music
+                });
+            }
+            
+            // Add spinning animation
+            const reels = document.querySelectorAll('.reel');
+            reels.forEach(reel => {
+                reel.classList.add('spinning');
+            });
+            
+            // Disable spin button
+            document.getElementById('spinBtn').disabled = true;
+            document.getElementById('spinBtn').textContent = 'SPINNING...';
+            
+            // Hide previous win message
+            document.getElementById('winMessage').style.display = 'none';
+            
+            // Generate new symbols after spinning
+            setTimeout(() => {
+                generateRandomSymbols();
+                
+                // Stop spinning animation
+                reels.forEach(reel => {
+                    reel.classList.remove('spinning');
+                });
+                
+                // Check for wins
+                checkWin();
+                
+                // Re-enable spin button
+                isSpinning = false;
+                updateDisplay();
+                document.getElementById('spinBtn').textContent = 'SPIN';
+            }, 2000);
+        }
+        
+        // Check for winning combinations
+        function checkWin() {
+            const reels = document.querySelectorAll('.reel');
+            const symbols = [];
+            
+            // Get the middle symbol from each reel
+            reels.forEach(reel => {
+                const symbolElements = reel.querySelectorAll('.symbol');
+                const middleSymbol = symbolElements[1].textContent;
+                symbols.push(middleSymbol);
+            });
+            
+            let winAmount = 0;
+            let winMessage = '';
+            
+            // Check for three of a kind
+            if (symbols[0] === symbols[1] && symbols[1] === symbols[2]) {
+                if (symbols[0] === '💎') {
+                    winAmount = betAmount * 50; // Diamond jackpot
+                    winMessage = '💎 DIAMOND JACKPOT! 💎';
+                } else if (symbols[0] === '7️⃣') {
+                    winAmount = betAmount * 20; // Lucky 7s
+                    winMessage = '🎰 LUCKY 7s! 🎰';
+                } else if (symbols[0] === '⭐') {
+                    winAmount = betAmount * 15; // Stars
+                    winMessage = '⭐ STAR POWER! ⭐';
+                } else if (symbols[0] === '🔔') {
+                    winAmount = betAmount * 10; // Bells
+                    winMessage = '🔔 BELL RINGER! 🔔';
+                } else if (symbols[0] === '🍇') {
+                    winAmount = betAmount * 8; // Grapes
+                    winMessage = '🍇 GRAPE VINE! 🍇';
+                } else if (symbols[0] === '🍊') {
+                    winAmount = betAmount * 5; // Oranges
+                    winMessage = '🍊 ORANGE CRUSH! 🍊';
+                } else if (symbols[0] === '🍋') {
+                    winAmount = betAmount * 3; // Lemons
+                    winMessage = '🍋 LEMON SQUEEZE! 🍋';
+                } else if (symbols[0] === '🍒') {
+                    winAmount = betAmount * 2; // Cherries
+                    winMessage = '🍒 CHERRY PICK! 🍒';
+                }
+            }
+            // Check for two of a kind
+            else if (symbols[0] === symbols[1] || symbols[1] === symbols[2] || symbols[0] === symbols[2]) {
+                winAmount = Math.floor(betAmount * 0.5); // Half bet back
+                winMessage = '🎯 TWO OF A KIND! 🎯';
+            }
+            
+            // Update balance and show result
+            if (winAmount > 0) {
+                balance += winAmount;
+                showWinMessage(winMessage, winAmount, true);
+            } else {
+                showWinMessage('Better luck next time!', 0, false);
+            }
+            
+            updateDisplay();
+        }
+        
+        // Show win/lose message
+        function showWinMessage(message, amount, isWin) {
+            const winMessageEl = document.getElementById('winMessage');
+            winMessageEl.textContent = message + (amount > 0 ? ` +$${amount}` : '');
+            winMessageEl.style.display = 'block';
+            
+            if (amount > betAmount * 10) {
+                winMessageEl.className = 'win-message jackpot';
+            } else if (isWin) {
+                winMessageEl.className = 'win-message win';
+            } else {
+                winMessageEl.className = 'win-message lose';
+            }
+        }
+        
+        // Initialize the game when page loads
+        window.onload = init;
+
+        // Music controls
+        function toggleMusic() {
+            musicEnabled = !musicEnabled;
+            const bgm = document.getElementById('bgm');
+            const btn = document.getElementById('musicBtn');
+            if (musicEnabled) {
+                btn.textContent = '🎵 Music: On';
+                // Try to play immediately
+                bgm.play().then(() => {
+                    hasStartedMusic = true;
+                }).catch((err) => {
+                    console.log('Music play error:', err);
+                    // If blocked, try to ensure it plays on next spin
+                });
+            } else {
+                btn.textContent = '🔇 Music: Off';
+                bgm.pause();
+            }
+        }
+        
+        // Make music button work on page load by allowing user to start it
+        document.addEventListener('DOMContentLoaded', () => {
+            const musicBtn = document.getElementById('musicBtn');
+            musicBtn.addEventListener('click', () => {
+                const bgm = document.getElementById('bgm');
+                if (musicEnabled && bgm.paused) {
+                    bgm.play().catch(err => {
+                        console.log('Could not play music:', err);
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hobbies</title>
+  <link rel="stylesheet" href="CSS/styles.css">
+
+  <style>
+    nav {
+      background-color: #000000;
+      padding: 10px 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ffffff;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 30px;
+      color: #000000;
+    }
+
+    .hobbies-content {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hobby-section {
+      background-color: white;
+      border: 3px solid white;
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      color: black;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .hobby-section h2 {
+      color: black;
+      margin-bottom: 20px;
+      font-size: 24px;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 10px;
+    }
+
+    .hobby-images {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 40px auto;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .hobby-image {
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .hobby-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .hobby-image img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="hobbies.html">Hobbies</a></li>
+      <li><a href="discover.html">Discover UMD</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="career.html">Career</a></li>
+      <li><a href="game.html">Game</a></li>
+    </ul>
+  </nav>
+
+  <h1>My Hobbies</h1>
+
+  <div class="hobbies-content">
+    <!-- Golf Section -->
+    <section class="hobby-section">
+      <h2>Golf</h2>
+      <p>My favorite hobby during the summer is golfing. My dad helped me get into the sport when I was younger, and I try to get out a few times a week when I can throughout the course of the summer. I typically play at Nemadji or Enger with my buddies. I absolutely love golf because you're outside with your buddies and often listening to music, and I think this is really embodied by a saying that I love: "The worst day on the golf course is better than the best day at work."</p>
+    </section>
+
+    <!-- Running Section -->
+    <section class="hobby-section">
+      <h2>Running</h2>
+      <p>At the end of the summer of 2024, I picked up running. My sister Emily had been running for many years already, and after a few years of watching her run Grandma's Half Marathon here in Duluth, I decided I wanted to get in on the action myself. This past June, my sister and I ran our first half marathon together, and it was a blast. I'm super glad that I got into running last summer, and it has been great for both my mental and physical health.</p>
+    </section>
+
+    <!-- Hobby Images -->
+    <section class="hobby-images">
+      <div class="hobby-image">
+        <img src="images/golf-swing.jpg" alt="Golf swing action shot">
+      </div>
+      <div class="hobby-image">
+        <img src="images/marathon-medal.jpg" alt="Half marathon finisher medal">
+      </div>
+    </section>
+  </div>
+</body>
+</html>
+
